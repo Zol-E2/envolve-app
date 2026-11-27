@@ -101,6 +101,24 @@ with a QR code (`/sign-in/card`, `/api/card-sign-in`).
   in (`joined_at`) have their data deleted with `delete_class_account`.
 - Deleting a class deletes its class accounts first.
 
+### Lesson minutes
+
+Voice lessons cost money per minute (`20261113_lesson_minutes.sql`,
+`lib/actions/minutes.actions.ts`, `docs/vapi-lesson-safety.md` section 7).
+
+- Students have a daily limit (`platform_settings.daily_minutes`, 30 by
+  default, Budapest days). Teachers and admins are not limited, but counted.
+- A call counts with `planned_seconds` (set by a trigger when it is
+  registered) until Vapi's end-of-call report gives its real `seconds` and
+  `cost_usd`. A student with no minutes left cannot register a call, so the
+  app stops it.
+- The lesson page shortens a lesson to the minutes left, or shows "Mára
+  ennyi volt". An assigned lesson stopped by the limit ends with
+  `daily_limit`: the teacher sees "Holnap folytatja", never "stuck".
+- Admins see daily totals and the cost, never per student, and change the
+  limit with `set_daily_minutes` (written to `admin_audit_log`).
+- Store only numbers from the end-of-call report, never its transcript.
+
 ## 2. Tips and read-aloud on every page
 
 Tips live in `lib/onboarding/tours.ts`, their texts under `Tour.<page>` in

@@ -260,6 +260,13 @@
       },
       "readAloud": "Read aloud",
       "home": "Back to the home page"
+    },
+    "shorterToday": "Today this lesson will be shorter: {minutes, plural, one {# minute} other {# minutes}}. The tutor says goodbye at the end.",
+    "dailyLimit": {
+      "title": "That's all for today!",
+      "text": "You have learned a lot today, well done! We can talk again tomorrow.",
+      "readAloud": "Read aloud",
+      "home": "Back to the home page"
     }
   },
   "Profile": {
@@ -415,6 +422,14 @@
       "rules": {
         "title": "What do we talk about?",
         "text": "In the lesson we only talk about the topic. If you are in trouble, say so: your teacher will know, so they can help."
+      },
+      "shorter": {
+        "title": "A shorter lesson today",
+        "text": "You have learned a lot today, so this lesson will be shorter. The tutor says goodbye at the end. Tomorrow you can have a longer lesson again."
+      },
+      "limit": {
+        "title": "That's all for today",
+        "text": "You have talked a lot today. Have a little rest! Tomorrow you can learn with the tutor again."
       }
     },
     "courses": {
@@ -661,6 +676,10 @@
       "help": {
         "title": "Help",
         "text": "The Help button explains every page."
+      },
+      "minutes": {
+        "title": "Voice minutes",
+        "text": "How long the voice lessons lasted and what they cost, as Vapi calculates it. Only totals are shown, never a student's name or a conversation. Set the students' daily limit here; every change goes into the admin log."
       }
     },
     "adminUsers": {
@@ -923,7 +942,8 @@
     "stuckCount": "{count} stuck",
     "offTopic": "Left the topic",
     "stopped": "Lesson stopped",
-    "handled": "Handled"
+    "handled": "Handled",
+    "dailyLimit": "Continues tomorrow (no time left today)"
   },
   "Task": {
     "messageSpeech": "A message from {teacher}: {message}",
@@ -1196,7 +1216,8 @@
       "course_hidden": "{actor} hid: {target}",
       "course_featured": "{actor} featured: {target}",
       "course_unfeatured": "{actor} stopped featuring: {target}",
-      "course_deleted": "{actor} deleted: {target}"
+      "course_deleted": "{actor} deleted: {target}",
+      "daily_minutes": "{actor} changed the students' daily lesson limit (minutes)"
     }
   },
   "AdminProfile": {
@@ -1532,5 +1553,25 @@
     "error": "Signing in did not work. Please try again.",
     "retry": "Try again",
     "withName": "Sign in with your name"
+  },
+  "AdminMinutes": {
+    "title": "Voice minutes",
+    "unavailable": "The voice minutes could not be loaded. If it has not been run yet, run 20261113_lesson_minutes.sql.",
+    "kpi": {
+      "today": "minutes today",
+      "week": "minutes this week",
+      "month": "minutes this month",
+      "cost": "cost this month"
+    },
+    "chartLabel": "Voice minutes per day over the last 30 days",
+    "barTitle": "{date}: {minutes, plural, one {# minute} other {# minutes}}",
+    "chartCaption": "Minutes per day over the last 30 days. The highlighted bar on the right is today.",
+    "unlinked": "This month {minutes, plural, one {# minute} other {# minutes}} came from calls not started by eNvolve lessons. Check the Vapi key settings.",
+    "limitLabel": "Daily limit per student",
+    "limitOption": "{minutes} minutes",
+    "save": "Save",
+    "saved": "Saved and added to the admin log.",
+    "saveError": "That could not be saved. Please try again.",
+    "limitHint": "Teachers and admins are not limited."
   }
 }

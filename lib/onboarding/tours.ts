@@ -69,6 +69,9 @@ export const TOUR_STEPS: Record<TourId, readonly TourStep[]> = {
     { key: "tutor", target: "lesson-tutor" },
     { key: "status", target: "lesson-status" },
     { key: "timer", target: "lesson-timer" },
+    // Only when today's lesson minutes run short or are used up
+    { key: "shorter", target: "lesson-shorter" },
+    { key: "limit", target: "lesson-limit" },
     { key: "start", target: "lesson-start", side: "top" },
     { key: "mute", target: "lesson-mute", side: "top" },
     { key: "stuck", target: "lesson-stuck" },
@@ -147,6 +150,7 @@ export const TOUR_STEPS: Record<TourId, readonly TourStep[]> = {
   adminHome: [
     { key: "attention", target: "admin-attention" },
     { key: "numbers", target: "admin-numbers" },
+    { key: "minutes", target: "admin-minutes" },
     { key: "menu", target: "nav-menu", side: "bottom" },
     { key: "menuMobile", target: "nav-tabbar", side: "top" },
     { key: "help", target: "nav-help", side: "bottom", align: "end" },

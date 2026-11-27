@@ -25,6 +25,7 @@ import AdminHome from "@/components/admin/AdminHome";
 import TwoFactorRequired from "@/components/admin/TwoFactorRequired";
 import { getTeacherAlerts } from "@/lib/actions/safety.actions";
 import { getAdminSafety } from "@/lib/actions/admin.actions";
+import { getAdminMinutes } from "@/lib/actions/minutes.actions";
 import { getTeacherOverview } from "@/lib/actions/teacher.actions";
 import { readTeacherProfile } from "@/lib/validation";
 import TeacherHome from "@/components/teacher/TeacherHome";
@@ -47,10 +48,11 @@ const Page = async () => {
   if (await isAdmin()) {
     const access = await adminAccess();
     if (!access.ok) return <TwoFactorRequired />;
-    const [user, overview, safety] = await Promise.all([
+    const [user, overview, safety, minutes] = await Promise.all([
       currentUser(),
       getAdminOverview(),
       getAdminSafety().catch(() => null),
+      getAdminMinutes().catch(() => null),
     ]);
     const openViolations = safety?.alerts.filter((a) => !a.seen).length ?? 0;
     return (
@@ -59,6 +61,7 @@ const Page = async () => {
         overview={overview}
         openViolations={openViolations}
         safety={safety}
+        minutes={minutes}
       />
     );
   }

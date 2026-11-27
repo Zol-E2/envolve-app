@@ -1896,3 +1896,19 @@ html[data-motion="reduce"] *::after {
     display: none;
   }
 }
+
+/* --- Admin: voice lesson minutes, 30 days (20261113_lesson_minutes.sql) --- */
+@layer components {
+  .minutes-chart {
+    @apply flex h-36 items-end gap-[3px] border-b border-border;
+  }
+  .minutes-bar {
+    @apply min-w-[3px] flex-1 rounded-t-md bg-turn;
+  }
+  /* Today: another colour and a darker edge, not colour alone (the caption says it too) */
+  .minutes-bar[data-today] {
+    @apply bg-primary;
+    outline: 2px solid var(--primary-deep);
+    outline-offset: -2px;
+  }
+}

@@ -260,6 +260,13 @@
       },
       "readAloud": "Felolvasás",
       "home": "Vissza a főoldalra"
+    },
+    "shorterToday": "Ma ez az óra rövidebb lesz: {minutes} perc. A tanár a végén elköszön.",
+    "dailyLimit": {
+      "title": "Mára ennyi volt!",
+      "text": "Ma már sokat tanultál, ügyes vagy! Holnap újra beszélgethetünk.",
+      "readAloud": "Felolvasás",
+      "home": "Vissza a főoldalra"
     }
   },
   "Profile": {
@@ -415,6 +422,14 @@
       "rules": {
         "title": "Miről beszélgetünk?",
         "text": "Az órán csak a témáról beszélgetünk. Ha bajban vagy, mondd el bátran: a tanárod tudni fog róla, hogy segíteni tudjon."
+      },
+      "shorter": {
+        "title": "Ma rövidebb óra",
+        "text": "Ma már sokat tanultál, ezért ez az óra rövidebb lesz. A tanár a végén elköszön. Holnap újra hosszabb órád lehet."
+      },
+      "limit": {
+        "title": "Mára ennyi volt",
+        "text": "Ma már elég sokat beszélgettél. Pihenj egy kicsit! Holnap újra tanulhatsz a tanárral."
       }
     },
     "courses": {
@@ -661,6 +676,10 @@
       "help": {
         "title": "Segítség",
         "text": "A Segítség gomb minden oldalon elmagyarázza, mit hol találsz."
+      },
+      "minutes": {
+        "title": "Hangpercek",
+        "text": "Hány percig tartottak a hangos órák, és mennyibe kerültek a Vapi számítása szerint. Csak összesítés látszik, diáknév és beszélgetés soha. Itt állítod a diákok napi plafonját, és minden változtatás bekerül az admin naplóba."
       }
     },
     "adminUsers": {
@@ -923,7 +942,8 @@
     "stuckCount": "{count} elakadt",
     "offTopic": "Letért a témáról",
     "stopped": "Az óra leállt",
-    "handled": "Kezelve"
+    "handled": "Kezelve",
+    "dailyLimit": "Holnap folytatja (elfogyott a mai ideje)"
   },
   "Task": {
     "messageSpeech": "{teacher} üzenete: {message}",
@@ -1196,7 +1216,8 @@
       "course_hidden": "{actor} elrejtette: {target}",
       "course_featured": "{actor} kiemelte: {target}",
       "course_unfeatured": "{actor} levette a kiemelést: {target}",
-      "course_deleted": "{actor} törölte: {target}"
+      "course_deleted": "{actor} törölte: {target}",
+      "daily_minutes": "{actor} módosította a diákok napi percplafonját (perc)"
     }
   },
   "AdminProfile": {
@@ -1532,5 +1553,25 @@
     "error": "Most nem sikerült belépni. Próbáld újra.",
     "retry": "Újra próbálom",
     "withName": "Belépés névvel"
+  },
+  "AdminMinutes": {
+    "title": "Hangpercek",
+    "unavailable": "A hangperceket most nem sikerült betölteni. Ha még nem futott, futtasd le a 20261113_lesson_minutes.sql fájlt.",
+    "kpi": {
+      "today": "perc ma",
+      "week": "perc ezen a héten",
+      "month": "perc ebben a hónapban",
+      "cost": "költség a hónapban"
+    },
+    "chartLabel": "Napi hangpercek az elmúlt 30 napban",
+    "barTitle": "{date}: {minutes} perc",
+    "chartCaption": "Napi percek az elmúlt 30 napban. A jobb szélső, kiemelt oszlop a mai nap.",
+    "unlinked": "Ebben a hónapban {minutes} perc olyan hívásból jött, amit nem az eNvolve-órák indítottak. Érdemes megnézni a Vapi-kulcs beállításait.",
+    "limitLabel": "Napi plafon diákonként",
+    "limitOption": "{minutes} perc",
+    "save": "Mentés",
+    "saved": "Elmentve, bekerült az admin naplóba.",
+    "saveError": "Most nem sikerült menteni. Próbáld újra.",
+    "limitHint": "A tanárokra és az adminokra nem vonatkozik."
   }
 }

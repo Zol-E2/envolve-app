@@ -14,12 +14,16 @@ import { localDate } from "@/lib/week";
  *
  * "late" is a label on top: the due date has passed and it is not done.
  *
+ * An assigned lesson cut short or not started because the student's minutes
+ * for the day ran out (end_reason daily_limit) is never "stuck": it continues
+ * tomorrow.
+ *
  * A stuck lesson the teacher has marked as handled (teacher_ack_at,
  * 20261111_teacher_handled.sql) counts as in progress again, until the
  * student's next attempt is judged on its own.
  */
 
-export type EndReason = "finished" | "left" | "mic_denied" | "error" | "off_topic" | "stopped";
+export type EndReason = "finished" | "left" | "mic_denied" | "error" | "off_topic" | "stopped" | "daily_limit";
 
 export interface Attempt {
   student_id: string;
@@ -42,6 +46,8 @@ export type StatusDetail =
   | { kind: "stopped" }
   | { kind: "learningNow" }
   | { kind: "handled" }
+  /** Today's lesson minutes ran out (20261113_lesson_minutes.sql): not the student's doing */
+  | { kind: "dailyLimit" }
   | { kind: "progress"; minutes: number; total: number }
   | { kind: "doneOn"; date: string };
 
@@ -113,6 +119,11 @@ const judgeAttempts = (
   }
 
   const late = isLate(dueDate, now);
+  const best = Math.max(...sorted.map((a) => a.seconds ?? 0));
+
+  if (latest.end_reason === "daily_limit") {
+    return { status: best > 0 ? "inProgress" : "notStarted", late, detail: { kind: "dailyLimit" }, lastActivity };
+  }
 
   if (!latest.ended_at) {
     const minutesAgo = (now.getTime() - Date.parse(latest.started_at)) / 60000;
@@ -142,7 +153,6 @@ const judgeAttempts = (
       lastActivity,
     };
   }
-  const best = Math.max(...sorted.map((a) => a.seconds ?? 0));
   return {
     status: "inProgress",
     late,
