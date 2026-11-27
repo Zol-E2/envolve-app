@@ -9,6 +9,7 @@ import {
   LineChart,
   Puzzle,
   School,
+  QrCode,
   SlidersHorizontal,
   Zap,
 } from "lucide-react";
@@ -90,6 +91,15 @@ export default async function LandingPage({ params }: LandingPageProps) {
                 {t("hero.contact")}
               </TrackedLink>
             </div>
+            {/* Students with a login card from their teacher go straight to the
+                camera (a full page load, so the card page may use it) */}
+            <p className="lp-card-signin">
+              {t("hero.cardHint")}{" "}
+              <TrackedLink href={`/${locale}/sign-in/card`} event="landing_card_sign_in" place="hero">
+                <QrCode className="size-5" aria-hidden="true" />
+                {t("hero.cardSignIn")}
+              </TrackedLink>
+            </p>
             <ul className="lp-trust">
               {(["trust1", "trust2", "trust3"] as const).map((key) => (
                 <li key={key}>

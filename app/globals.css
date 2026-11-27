@@ -1896,3 +1896,12 @@ html[data-motion="reduce"] *::after {
     display: none;
   }
 }
+@layer components {
+  /* Landing hero: the way in for students with a login card */
+  .lp-card-signin {
+    @apply flex flex-wrap items-center gap-x-2 gap-y-1 text-lg justify-center text-muted-foreground max-sm:text-base;
+  }
+  .lp-card-signin a {
+    @apply inline-flex min-h-11 items-center gap-2 font-bold text-primary-deep underline underline-offset-4;
+  }
+}

@@ -1323,7 +1323,9 @@
       "trust1": "Nem tároljuk a beszélgetéseket",
       "trust2": "Magyarul és angolul",
       "trust3": "Böngészőben, telepítés nélkül",
-      "mockLabel": "Képernyőkép: egy diák órája az eNvolve-ban, mellette a diák főoldala telefonon"
+      "mockLabel": "Képernyőkép: egy diák órája az eNvolve-ban, mellette a diák főoldala telefonon",
+      "cardHint": "Van belépőkártyád a tanárodtól?",
+      "cardSignIn": "Belépés kártyával"
     },
     "audience": {
       "label": "Kinek szól az eNvolve?",

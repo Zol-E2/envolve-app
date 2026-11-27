@@ -1323,7 +1323,9 @@
       "trust1": "Conversations are never stored",
       "trust2": "In Hungarian and English",
       "trust3": "In the browser, nothing to install",
-      "mockLabel": "Screenshot: a student's lesson in eNvolve, with the student's home page on a phone"
+      "mockLabel": "Screenshot: a student's lesson in eNvolve, with the student's home page on a phone",
+      "cardHint": "Got a login card from your teacher?",
+      "cardSignIn": "Sign in with your card"
     },
     "audience": {
       "label": "Who is eNvolve for?",
