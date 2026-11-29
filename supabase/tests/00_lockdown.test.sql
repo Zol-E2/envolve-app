@@ -3,7 +3,7 @@
 -- only the server may run (Vapi webhook) are closed to signed-in users.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(9);
+select plan(12);
 
 select is(
   (select count(*)::int from pg_class c join pg_namespace n on n.oid = c.relnamespace
@@ -30,6 +30,17 @@ select ok(
   not has_table_privilege('authenticated', 'public.platform_settings', 'select'),
   'nobody reads the platform settings directly'
 );
+
+-- The Vapi webhook runs these as the service role (20261129190000_webhook_grants.sql)
+insert into public.lesson_calls (call_id, student_id) values ('call-webhook-test-0001', 'user_studentLili0001');
+set local role service_role;
+select is(public.record_lesson_event('call-webhook-test-0001', 'drift', 'off_topic'), 'ok',
+  'the webhook can record a safety report');
+select is(public.record_call_usage('call-webhook-test-0001', 312.4, 0.21, 'customer-ended-call'), 'ok',
+  'the webhook can record the length and cost of a call');
+select is(public.record_call_usage('call-unknown-00000001', 60, 0.05, 'customer-ended-call'), 'unlinked',
+  'a call nobody registered is counted without a person');
+reset role;
 
 select * from finish();
 rollback;
