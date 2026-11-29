@@ -6,6 +6,8 @@ import PageTour from "@/components/onboarding/PageTour";
 import AuditLogList from "./AuditLogList";
 import AdminSafetyCard from "./AdminSafetyCard";
 import type { AdminSafety } from "@/lib/actions/admin.actions";
+import type { AdminMinutes } from "@/lib/actions/minutes.actions";
+import AdminMinutesCard from "./AdminMinutesCard";
 
 /**
  * The admin's home page ("Áttekintés"): what needs a decision first, then
@@ -16,6 +18,7 @@ const AdminHome = async ({
   overview,
   openViolations = 0,
   safety = null,
+  minutes = null,
 }: {
   name: string;
   overview: AdminOverview;
@@ -23,6 +26,8 @@ const AdminHome = async ({
   openViolations?: number;
   /** Lesson safety for its own card; null if it could not be loaded */
   safety?: AdminSafety | null;
+  /** Voice lesson minutes for the last 30 days; null if they could not be loaded */
+  minutes?: AdminMinutes | null;
 }) => {
   const [t, format] = await Promise.all([getTranslations("AdminHome"), getFormatter()]);
   const unchecked = Math.max(0, overview.courses.review - overview.flagged);
@@ -100,6 +105,8 @@ const AdminHome = async ({
       </section>
 
       <AdminSafetyCard safety={safety} />
+
+      <AdminMinutesCard minutes={minutes} />
 
       <section className="flex flex-col gap-3" aria-labelledby="numbers-title" data-tour="admin-numbers">
         <h2 id="numbers-title" className="text-2xl font-bold max-sm:text-xl">

@@ -12,7 +12,7 @@ export interface AdminUser {
 export interface AuditEntry {
   id: number;
   actorName: string;
-  action: "role_change" | "course_public" | "course_hidden" | "course_featured" | "course_unfeatured" | "course_deleted";
+  action: "role_change" | "course_public" | "course_hidden" | "course_featured" | "course_unfeatured" | "course_deleted" | "daily_minutes";
   targetType: "user" | "course";
   targetId: string;
   targetLabel: string;

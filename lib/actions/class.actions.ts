@@ -180,7 +180,7 @@ export const startLessonAttempt = async (assignmentId: string, courseId: string)
   return error || !data ? null : (data.id as string);
 };
 
-const END_REASONS: EndReason[] = ["finished", "left", "mic_denied", "error", "off_topic", "stopped"];
+const END_REASONS: EndReason[] = ["finished", "left", "mic_denied", "error", "off_topic", "stopped", "daily_limit"];
 
 export const finishLessonAttempt = async (attemptId: string, seconds: number, reason: EndReason) => {
   const userId = await currentUserId();
@@ -200,4 +200,10 @@ export const finishLessonAttempt = async (attemptId: string, seconds: number, re
 export const recordMicBlocked = async (assignmentId: string, courseId: string) => {
   const id = await startLessonAttempt(assignmentId, courseId);
   if (id) await finishLessonAttempt(id, 0, "mic_denied");
+};
+
+/** An assigned lesson that could not start because today's minutes ran out */
+export const recordDailyLimit = async (assignmentId: string, courseId: string) => {
+  const id = await startLessonAttempt(assignmentId, courseId);
+  if (id) await finishLessonAttempt(id, 0, "daily_limit");
 };

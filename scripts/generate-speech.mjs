@@ -14,6 +14,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFile
 import { IntlMessageFormat } from "intl-messageformat";
 import {
   COURSE_FORM_SPEECH,
+  DAILY_LIMIT_SPEECH,
   LESSON_OUTCOME_SPEECH,
   REPORT_SPEECH,
   TEACHER_WELCOME_SPEECH,
@@ -101,6 +102,9 @@ const speechTexts = (locale) => {
   for (const [kind, keys] of Object.entries(LESSON_OUTCOME_SPEECH)) {
     texts.push(joinForSpeech(keys.map((key) => format(messages.CourseSession.outcome[kind][key], locale))));
   }
+
+  // The screen when today's lesson minutes are used up
+  texts.push(joinForSpeech(DAILY_LIMIT_SPEECH.map((key) => format(messages.CourseSession.dailyLimit[key], locale))));
 
   return new Map(texts.map((text) => [speechId(text), text]));
 };

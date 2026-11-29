@@ -33,12 +33,15 @@ import soundwaves from "@/constants/soundwaves.json";
 // is running, so it loads separately instead of slowing down the page
 const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 import { addToSessionHistory } from "@/lib/actions/course.actions";
-import { finishLessonAttempt, recordMicBlocked, startLessonAttempt } from "@/lib/actions/class.actions";
-import { endReasonFor } from "@/lib/teacher/status";
+import { finishLessonAttempt, recordDailyLimit, recordMicBlocked, startLessonAttempt } from "@/lib/actions/class.actions";
+import { getLessonAllowance, type LessonAllowance } from "@/lib/actions/minutes.actions";
+import { MIN_LESSON_SECONDS } from "@/lib/minutes";
+import { DONE_SHARE, endReasonFor } from "@/lib/teacher/status";
 import { useTranslations } from "next-intl";
 import { getMicPermission } from "@/lib/onboarding/microphone";
 import { useLessonSafety } from "@/lib/useLessonSafety";
 import LessonOutcome from "./LessonOutcome";
+import DailyLimitNotice from "./DailyLimitNotice";
 
 // Represents the current state of the Vapi voice call
 enum CallStatus {
@@ -58,7 +61,8 @@ const CourseComponent = ({
   duration,
   assignment,
   preview = false,
-}: CourseComponentProps) => {
+  allowance = null,
+}: CourseComponentProps & { allowance?: LessonAllowance | null }) => {
   const t = useTranslations("CourseSession");
   const [callStatus, setCallStatus] = useState<CallStatus>(CallStatus.INACTIVE);
   const [isSpeaking, setIsSpeaking] = useState(false);
@@ -81,6 +85,16 @@ const CourseComponent = ({
   const lessonMinutes = assignment?.minutes ?? (duration && duration > 0 ? duration : 15);
   const assignmentId = assignment?.assignmentId ?? null;
 
+  // Today's lesson minutes (20261113_lesson_minutes.sql): a lesson longer
+  // than what is left runs shorter; with nothing left it does not start.
+  // Teachers and admins are not limited. Checked again when starting.
+  const minutesFor = (left: LessonAllowance | null) =>
+    left?.limited ? Math.min(lessonMinutes, Math.floor(left.remainingSeconds / 60)) : lessonMinutes;
+  const [allowed, setAllowed] = useState(() =>
+    allowance?.limited && allowance.remainingSeconds < MIN_LESSON_SECONDS ? 0 : minutesFor(allowance)
+  );
+  const dailyDone = allowed <= 0;
+
   // For the teacher's overview: lessons started from an assignment are
   // recorded (start, length, how they ended). Free-time lessons are not.
   const attempt = useRef<{
@@ -89,6 +103,8 @@ const CourseComponent = ({
     tutorClosed: boolean;
     failed: boolean;
     done: boolean;
+    /** The lesson was shortened to the minutes left today */
+    limited?: boolean;
   } | null>(null);
 
   const closeAttempt = useRef((reasonOverride?: "left") => {
@@ -104,8 +120,12 @@ const CourseComponent = ({
         ? "off_topic"
         : "stopped"
       : (reasonOverride ?? endReasonFor(seconds, lessonMinutes, current));
+    // A shortened lesson that ran to its (shorter) end continues tomorrow;
+    // it only counts as finished if most of the full lesson was done
+    const finalReason =
+      current.limited && reason === "finished" && seconds < lessonMinutes * 60 * DONE_SHARE ? "daily_limit" : reason;
     void current.id.then((id) => {
-      if (id) void finishLessonAttempt(id, seconds, reason);
+      if (id) void finishLessonAttempt(id, seconds, finalReason);
     });
   });
 
@@ -243,6 +263,15 @@ const CourseComponent = ({
     }
     setMicBlocked(false);
     setStartFailed(false);
+    // Fresh count of today's minutes, so another tab or device is included
+    const fresh = await getLessonAllowance().catch(() => null);
+    const minutesNow = fresh ? minutesFor(fresh) : allowed;
+    if (fresh?.limited && fresh.remainingSeconds < MIN_LESSON_SECONDS) {
+      setAllowed(0);
+      if (assignmentId && !preview) void recordDailyLimit(assignmentId, courseId);
+      return;
+    }
+    setAllowed(minutesNow);
     setMessages([]);
     setElapsed(0);
     setCallStatus(CallStatus.CONNECTING);
@@ -254,6 +283,7 @@ const CourseComponent = ({
           tutorClosed: false,
           failed: false,
           done: false,
+          limited: minutesNow < lessonMinutes,
         }
       : null;
     // The saved Vapi assistant for the lesson language holds the prompt,
@@ -263,7 +293,7 @@ const CourseComponent = ({
       voice,
       subject,
       topic,
-      minutes: lessonMinutes,
+      minutes: minutesNow,
       slower: !!assignment?.support.slowerSpeech,
     });
     const linked = await safety.track(vapi.start(assistantId, overrides), {
@@ -302,7 +332,7 @@ const CourseComponent = ({
     : { text: t("statusReady"), icon: Play, tone: "wait" };
   const StatusIcon = status.icon;
 
-  const total = lessonMinutes;
+  const total = Math.max(1, allowed || lessonMinutes);
   const minutes = Math.floor(elapsed / 60);
   const progress = Math.min(elapsed / (total * 60), 1);
   // A word for where the lesson is, instead of a clock
@@ -394,6 +424,12 @@ const CourseComponent = ({
             <p>{t("micBlockedHelp")}</p>
           </div>
         )}
+        {dailyDone && callStatus !== CallStatus.ACTIVE && <DailyLimitNotice />}
+        {!dailyDone && allowed < lessonMinutes && callStatus === CallStatus.INACTIVE && (
+          <p className="help-box w-full text-left" role="status" data-tour="lesson-shorter">
+            {t("shorterToday", { minutes: allowed })}
+          </p>
+        )}
         {startFailed && !micBlocked && (
           <p className="help-box w-full text-left" role="alert">
             {t("startFailed")}
@@ -447,7 +483,7 @@ const CourseComponent = ({
               callStatus === CallStatus.CONNECTING && "motion-safe:animate-pulse"
             )}
             onClick={active ? handleDisconnect : handleCall}
-            disabled={callStatus === CallStatus.CONNECTING}
+            disabled={callStatus === CallStatus.CONNECTING || (dailyDone && !active)}
           >
             {active ? (
               <Square className="size-5" fill="currentColor" aria-hidden />

@@ -24,6 +24,8 @@ const ProgressBadge = ({ progress, showDetail = true }: { progress: StudentProgr
               ? t("stopped")
           : detail.kind === "handled"
             ? t("handled")
+          : detail.kind === "dailyLimit"
+            ? t("dailyLimit")
           : detail.kind === "learningNow"
             ? t("learningNow")
             : detail.kind === "progress"

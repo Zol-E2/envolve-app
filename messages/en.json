@@ -260,6 +260,13 @@
       },
       "readAloud": "Read aloud",
       "home": "Back to the home page"
+    },
+    "shorterToday": "Today this lesson will be shorter: {minutes, plural, one {# minute} other {# minutes}}. The tutor says goodbye at the end.",
+    "dailyLimit": {
+      "title": "That's all for today!",
+      "text": "You have learned a lot today, well done! We can talk again tomorrow.",
+      "readAloud": "Read aloud",
+      "home": "Back to the home page"
     }
   },
   "Profile": {
@@ -278,7 +285,10 @@
     "coursesOwn": "My courses",
     "myClasses": "My classes",
     "noClasses": "You are not in a class yet. If your teacher gave you a code, you can join here.",
-    "joinClass": "Join with a code"
+    "joinClass": "Join with a code",
+    "classAccount": "Class account",
+    "forgotTitle": "Forgot your password?",
+    "forgotText": "Tell your teacher, they will give you a new card."
   },
   "NotFound": {
     "title": "Page not found",
@@ -412,6 +422,14 @@
       "rules": {
         "title": "What do we talk about?",
         "text": "In the lesson we only talk about the topic. If you are in trouble, say so: your teacher will know, so they can help."
+      },
+      "shorter": {
+        "title": "A shorter lesson today",
+        "text": "You have learned a lot today, so this lesson will be shorter. The tutor says goodbye at the end. Tomorrow you can have a longer lesson again."
+      },
+      "limit": {
+        "title": "That's all for today",
+        "text": "You have talked a lot today. Have a little rest! Tomorrow you can learn with the tutor again."
       }
     },
     "courses": {
@@ -492,6 +510,10 @@
       "account": {
         "title": "Your account",
         "text": "Click your picture to change your account details or to sign out."
+      },
+      "classAccount": {
+        "title": "If you forget your password",
+        "text": "That is fine! Tell your teacher. They will give you a new card, and you can sign in again."
       }
     },
     "subscription": {
@@ -542,6 +564,10 @@
       "support": {
         "title": "Support",
         "text": "Press Support to give this student slower speech, a shorter lesson or automatic read-aloud. You can also remove them from the class here."
+      },
+      "accounts": {
+        "title": "Class accounts",
+        "text": "If a student has no e-mail address, create an account for them here. Only their short name is stored. The password is shown once, on the printed card. If a card gets lost, give a new one: the old one stops working at once."
       }
     },
     "assign": {
@@ -650,6 +676,10 @@
       "help": {
         "title": "Help",
         "text": "The Help button explains every page."
+      },
+      "minutes": {
+        "title": "Voice minutes",
+        "text": "How long the voice lessons lasted and what they cost, as Vapi calculates it. Only totals are shown, never a student's name or a conversation. Set the students' daily limit here; every change goes into the admin log."
       }
     },
     "adminUsers": {
@@ -861,7 +891,7 @@
     "statusListLabel": "Where each student is",
     "studentsLead": "Set the support each student gets in assigned lessons: slower speech, a shorter lesson, or automatic read-aloud.",
     "deleteClass": "Delete class",
-    "deleteClassHint": "Memberships and assignments are deleted too. The courses stay.",
+    "deleteClassHint": "Memberships, assignments and class accounts are deleted too. The courses stay.",
     "deleteClassQuestion": "Delete this class?",
     "deleteClassConfirm": "Yes, delete it",
     "forEveryone": "Whole class",
@@ -893,7 +923,9 @@
     "removeConfirm": "Yes, remove",
     "copyLink": "Copy link",
     "markHandled": "Handled",
-    "markHandledError": "Could not save. Please try again."
+    "markHandledError": "Could not save. Please try again.",
+    "supportTitle": "Support per student",
+    "classAccountHint": "Class account: delete it above, under Class accounts."
   },
   "Status": {
     "stuck": "Stuck",
@@ -910,7 +942,8 @@
     "stuckCount": "{count} stuck",
     "offTopic": "Left the topic",
     "stopped": "Lesson stopped",
-    "handled": "Handled"
+    "handled": "Handled",
+    "dailyLimit": "Continues tomorrow (no time left today)"
   },
   "Task": {
     "messageSpeech": "A message from {teacher}: {message}",
@@ -1183,7 +1216,8 @@
       "course_hidden": "{actor} hid: {target}",
       "course_featured": "{actor} featured: {target}",
       "course_unfeatured": "{actor} stopped featuring: {target}",
-      "course_deleted": "{actor} deleted: {target}"
+      "course_deleted": "{actor} deleted: {target}",
+      "daily_minutes": "{actor} changed the students' daily lesson limit (minutes)"
     }
   },
   "AdminProfile": {
@@ -1464,5 +1498,80 @@
     "mock": {
       "safe": "The lesson stayed on topic"
     }
+  },
+  "ClassAccounts": {
+    "title": "Class accounts",
+    "lead": "For students without an e-mail address. Type their names and print each of them a login card with a QR code, a username and a password.",
+    "create": "Create student accounts",
+    "namesLabel": "Names, one per line",
+    "namesHint": "First name and initial only, for example “Lily K.”. No e-mail address needed. Up to 40 students at a time.",
+    "namesPlaceholder": "Lily K.\nMatt S.\nSophie B.",
+    "namesRequired": "Type at least one name.",
+    "tooManyAtOnce": "You can create up to {max} accounts at a time.",
+    "tooManyInClass": "A class can have up to {max} class accounts.",
+    "createCount": "{count, plural, one {Create # account} other {Create # accounts}}",
+    "creating": "Creating…",
+    "partial": "{count, plural, one {# account was created} other {# accounts were created}}, the others were not. Try again with the missing names.",
+    "clerkSetup": "Accounts cannot be created yet: the sign-in settings must allow usernames and make the e-mail address optional. Please tell the eNvolve team.",
+    "createError": "The accounts could not be created right now. Please try again.",
+    "empty": "This class has no class accounts yet.",
+    "listLabel": "Class accounts of this class",
+    "joined": "Has signed in",
+    "notJoined": "Has not signed in yet",
+    "newCard": "New card",
+    "newCardQuestion": "Make a new card? The old card and password stop working at once.",
+    "newCardConfirm": "New card",
+    "rename": "Rename",
+    "renameLabel": "New name",
+    "save": "Save",
+    "delete": "Delete account",
+    "deleteQuestion": "Delete {name}’s account? The account and all its lessons are deleted for good.",
+    "deleteConfirm": "Delete for good",
+    "cancel": "Cancel",
+    "actionError": "That did not work. Please try again.",
+    "cardsTitle": "{count, plural, one {One login card} other {# login cards}}",
+    "cardsLabel": "Login cards to print",
+    "print": "Print cards",
+    "onlyOnce": "The passwords are shown only now. Print the cards before you close this part. If a card gets lost, make a new one.",
+    "qrAlt": "QR code for {name} to sign in",
+    "username": "Username",
+    "password": "Password",
+    "close": "Done, close",
+    "closeQuestion": "Have you printed the cards? Once closed, the passwords are not shown again.",
+    "closeConfirm": "Yes, close"
+  },
+  "CardSignIn": {
+    "title": "Sign in with your card",
+    "button": "Sign in with your card",
+    "orBelow": "Or sign in below with your name and password.",
+    "hold": "Hold your card inside the frame.",
+    "signingIn": "Signing in…",
+    "done": "You are in!",
+    "noCamera": "We cannot see a camera. Sign in with your name and password, they are on your card too.",
+    "denied": "The camera is not allowed. Tap the lock icon at the start of the address bar, allow the camera and try again. Or sign in with your name.",
+    "badCard": "This card does not work right now. Ask your teacher for help.",
+    "error": "Signing in did not work. Please try again.",
+    "retry": "Try again",
+    "withName": "Sign in with your name"
+  },
+  "AdminMinutes": {
+    "title": "Voice minutes",
+    "unavailable": "The voice minutes could not be loaded. If it has not been run yet, run 20261113_lesson_minutes.sql.",
+    "kpi": {
+      "today": "minutes today",
+      "week": "minutes this week",
+      "month": "minutes this month",
+      "cost": "cost this month"
+    },
+    "chartLabel": "Voice minutes per day over the last 30 days",
+    "barTitle": "{date}: {minutes, plural, one {# minute} other {# minutes}}",
+    "chartCaption": "Minutes per day over the last 30 days. The highlighted bar on the right is today.",
+    "unlinked": "This month {minutes, plural, one {# minute} other {# minutes}} came from calls not started by eNvolve lessons. Check the Vapi key settings.",
+    "limitLabel": "Daily limit per student",
+    "limitOption": "{minutes} minutes",
+    "save": "Save",
+    "saved": "Saved and added to the admin log.",
+    "saveError": "That could not be saved. Please try again.",
+    "limitHint": "Teachers and admins are not limited."
   }
 }

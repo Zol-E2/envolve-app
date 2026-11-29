@@ -260,6 +260,13 @@
       },
       "readAloud": "Felolvasás",
       "home": "Vissza a főoldalra"
+    },
+    "shorterToday": "Ma ez az óra rövidebb lesz: {minutes} perc. A tanár a végén elköszön.",
+    "dailyLimit": {
+      "title": "Mára ennyi volt!",
+      "text": "Ma már sokat tanultál, ügyes vagy! Holnap újra beszélgethetünk.",
+      "readAloud": "Felolvasás",
+      "home": "Vissza a főoldalra"
     }
   },
   "Profile": {
@@ -278,7 +285,10 @@
     "coursesOwn": "Saját kurzusok",
     "myClasses": "Osztályaim",
     "noClasses": "Még nem vagy egy osztályban sem. Ha a tanárod adott egy kódot, itt csatlakozhatsz.",
-    "joinClass": "Csatlakozás kóddal"
+    "joinClass": "Csatlakozás kóddal",
+    "classAccount": "Osztályfiók",
+    "forgotTitle": "Elfelejtetted a jelszavad?",
+    "forgotText": "Szólj a tanárodnak, ő ad neked új kártyát."
   },
   "NotFound": {
     "title": "Az oldal nem található",
@@ -412,6 +422,14 @@
       "rules": {
         "title": "Miről beszélgetünk?",
         "text": "Az órán csak a témáról beszélgetünk. Ha bajban vagy, mondd el bátran: a tanárod tudni fog róla, hogy segíteni tudjon."
+      },
+      "shorter": {
+        "title": "Ma rövidebb óra",
+        "text": "Ma már sokat tanultál, ezért ez az óra rövidebb lesz. A tanár a végén elköszön. Holnap újra hosszabb órád lehet."
+      },
+      "limit": {
+        "title": "Mára ennyi volt",
+        "text": "Ma már elég sokat beszélgettél. Pihenj egy kicsit! Holnap újra tanulhatsz a tanárral."
       }
     },
     "courses": {
@@ -492,6 +510,10 @@
       "account": {
         "title": "A fiókod",
         "text": "A képedre kattintva módosíthatod a fiókod adatait, vagy kijelentkezhetsz."
+      },
+      "classAccount": {
+        "title": "Ha elfelejted a jelszavad",
+        "text": "Semmi baj! Szólj a tanárodnak. Ő ad neked egy új kártyát, azzal újra be tudsz lépni."
       }
     },
     "subscription": {
@@ -542,6 +564,10 @@
       "support": {
         "title": "Támogatás",
         "text": "Kattints a Támogatás gombra: lassabb beszédet, rövidebb órát vagy automatikus felolvasást állíthatsz be ennek a diáknak. Itt távolíthatod el az osztályból is."
+      },
+      "accounts": {
+        "title": "Osztályfiókok",
+        "text": "Ha egy diáknak nincs e-mail-címe, itt készíthetsz neki fiókot. Csak a rövid nevét tároljuk. A jelszó egyszer, a nyomtatott kártyán látszik. Ha elveszik, új kártyát adsz, a régi azonnal megszűnik."
       }
     },
     "assign": {
@@ -650,6 +676,10 @@
       "help": {
         "title": "Segítség",
         "text": "A Segítség gomb minden oldalon elmagyarázza, mit hol találsz."
+      },
+      "minutes": {
+        "title": "Hangpercek",
+        "text": "Hány percig tartottak a hangos órák, és mennyibe kerültek a Vapi számítása szerint. Csak összesítés látszik, diáknév és beszélgetés soha. Itt állítod a diákok napi plafonját, és minden változtatás bekerül az admin naplóba."
       }
     },
     "adminUsers": {
@@ -861,7 +891,7 @@
     "statusListLabel": "Ki hol tart",
     "studentsLead": "Diákonként beállíthatod, milyen támogatást kapjon a kiosztott óráknál: lassabb beszédet, rövidebb órát vagy automatikus felolvasást.",
     "deleteClass": "Osztály törlése",
-    "deleteClassHint": "A tagságok és a kiosztások is törlődnek. A kurzusok megmaradnak.",
+    "deleteClassHint": "A tagságok, a kiosztások és az osztályfiókok is törlődnek. A kurzusok megmaradnak.",
     "deleteClassQuestion": "Biztosan törlöd az osztályt?",
     "deleteClassConfirm": "Igen, törlöm",
     "forEveryone": "Az egész osztálynak",
@@ -893,7 +923,9 @@
     "removeConfirm": "Igen, eltávolítom",
     "copyLink": "Link másolása",
     "markHandled": "Kezeltem",
-    "markHandledError": "Nem sikerült menteni. Próbáld újra."
+    "markHandledError": "Nem sikerült menteni. Próbáld újra.",
+    "supportTitle": "Támogatás diákonként",
+    "classAccountHint": "Osztályfiók: fent, az Osztályfiókoknál törölheted."
   },
   "Status": {
     "stuck": "Elakadt",
@@ -910,7 +942,8 @@
     "stuckCount": "{count} elakadt",
     "offTopic": "Letért a témáról",
     "stopped": "Az óra leállt",
-    "handled": "Kezelve"
+    "handled": "Kezelve",
+    "dailyLimit": "Holnap folytatja (elfogyott a mai ideje)"
   },
   "Task": {
     "messageSpeech": "{teacher} üzenete: {message}",
@@ -1183,7 +1216,8 @@
       "course_hidden": "{actor} elrejtette: {target}",
       "course_featured": "{actor} kiemelte: {target}",
       "course_unfeatured": "{actor} levette a kiemelést: {target}",
-      "course_deleted": "{actor} törölte: {target}"
+      "course_deleted": "{actor} törölte: {target}",
+      "daily_minutes": "{actor} módosította a diákok napi percplafonját (perc)"
     }
   },
   "AdminProfile": {
@@ -1464,5 +1498,80 @@
     "mock": {
       "safe": "Az óra a témánál maradt"
     }
+  },
+  "ClassAccounts": {
+    "title": "Osztályfiókok",
+    "lead": "Diákoknak, akiknek nincs e-mail-címük. Beírod a nevüket, és mindenkinek kinyomtatsz egy belépőkártyát QR-kóddal, felhasználónévvel és jelszóval.",
+    "create": "Diákfiókok készítése",
+    "namesLabel": "Nevek, soronként egy",
+    "namesHint": "Csak keresztnév és kezdőbetű, például „Lili K.”. E-mail-cím nem kell. Egyszerre legfeljebb 40 diák.",
+    "namesPlaceholder": "Lili K.\nMáté S.\nZsófi B.",
+    "namesRequired": "Írj be legalább egy nevet.",
+    "tooManyAtOnce": "Egyszerre legfeljebb {max} fiókot készíthetsz.",
+    "tooManyInClass": "Egy osztályban legfeljebb {max} osztályfiók lehet.",
+    "createCount": "{count} fiók készítése",
+    "creating": "Készül…",
+    "partial": "{count} fiók elkészült, a többi nem. Próbáld újra a hiányzó nevekkel.",
+    "clerkSetup": "A fiókok még nem készíthetők el: a bejelentkezési beállításokban engedélyezni kell a felhasználónevet, és az e-mail-címet nem kötelezővé tenni. Szólj az eNvolve csapatának.",
+    "createError": "Most nem sikerült elkészíteni a fiókokat. Próbáld újra.",
+    "empty": "Még nincs osztályfiók ebben az osztályban.",
+    "listLabel": "Az osztály osztályfiókjai",
+    "joined": "Már belépett",
+    "notJoined": "Még nem lépett be",
+    "newCard": "Új kártya",
+    "newCardQuestion": "Új kártyát készítesz? A régi kártya és jelszó azonnal megszűnik.",
+    "newCardConfirm": "Új kártya",
+    "rename": "Átnevezés",
+    "renameLabel": "Új név",
+    "save": "Mentés",
+    "delete": "Fiók törlése",
+    "deleteQuestion": "Biztosan törlöd {name} fiókját? A fiók és minden órája véglegesen törlődik.",
+    "deleteConfirm": "Végleges törlés",
+    "cancel": "Mégsem",
+    "actionError": "Most nem sikerült. Próbáld újra.",
+    "cardsTitle": "{count, plural, one {Egy belépőkártya} other {# belépőkártya}}",
+    "cardsLabel": "Belépőkártyák nyomtatáshoz",
+    "print": "Kártyák nyomtatása",
+    "onlyOnce": "A jelszavak csak most látszanak. Nyomtasd ki a kártyákat, mielőtt bezárod ezt a részt. Ha egy kártya elveszik, készíts újat.",
+    "qrAlt": "QR-kód {name} belépéséhez",
+    "username": "Felhasználónév",
+    "password": "Jelszó",
+    "close": "Kész, bezárom",
+    "closeQuestion": "Kinyomtattad a kártyákat? Bezárás után a jelszavak nem látszanak többé.",
+    "closeConfirm": "Igen, bezárom"
+  },
+  "CardSignIn": {
+    "title": "Belépés kártyával",
+    "button": "Belépés kártyával",
+    "orBelow": "Vagy lépj be lent a neveddel és a jelszavaddal.",
+    "hold": "Tartsd a kártyádat a keretbe.",
+    "signingIn": "Belépés…",
+    "done": "Bent vagy!",
+    "noCamera": "Nem látjuk a kamerát. Lépj be a neveddel és a jelszavaddal, ezek is rajta vannak a kártyán.",
+    "denied": "A kamera nincs engedélyezve. Koppints a címsor elején a lakat ikonra, engedélyezd a kamerát, és próbáld újra. Vagy lépj be a neveddel.",
+    "badCard": "Ez a kártya most nem működik. Kérj segítséget a tanárodtól.",
+    "error": "Most nem sikerült belépni. Próbáld újra.",
+    "retry": "Újra próbálom",
+    "withName": "Belépés névvel"
+  },
+  "AdminMinutes": {
+    "title": "Hangpercek",
+    "unavailable": "A hangperceket most nem sikerült betölteni. Ha még nem futott, futtasd le a 20261113_lesson_minutes.sql fájlt.",
+    "kpi": {
+      "today": "perc ma",
+      "week": "perc ezen a héten",
+      "month": "perc ebben a hónapban",
+      "cost": "költség a hónapban"
+    },
+    "chartLabel": "Napi hangpercek az elmúlt 30 napban",
+    "barTitle": "{date}: {minutes} perc",
+    "chartCaption": "Napi percek az elmúlt 30 napban. A jobb szélső, kiemelt oszlop a mai nap.",
+    "unlinked": "Ebben a hónapban {minutes} perc olyan hívásból jött, amit nem az eNvolve-órák indítottak. Érdemes megnézni a Vapi-kulcs beállításait.",
+    "limitLabel": "Napi plafon diákonként",
+    "limitOption": "{minutes} perc",
+    "save": "Mentés",
+    "saved": "Elmentve, bekerült az admin naplóba.",
+    "saveError": "Most nem sikerült menteni. Próbáld újra.",
+    "limitHint": "A tanárokra és az adminokra nem vonatkozik."
   }
 }

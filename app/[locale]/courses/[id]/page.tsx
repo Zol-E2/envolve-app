@@ -12,6 +12,7 @@ import CourseComponent from "@/components/CourseComponent";
 import PageTour from "@/components/onboarding/PageTour";
 import { AutoReadBoost } from "@/components/ComfortProvider";
 import { getLessonAssignment } from "@/lib/actions/class.actions";
+import { getLessonAllowance } from "@/lib/actions/minutes.actions";
 import { getTeacherClasses } from "@/lib/actions/teacher.actions";
 import { isAdmin, isTeacher } from "@/lib/roles.server";
 import { getCourseModeration } from "@/lib/actions/admin.actions";
@@ -46,7 +47,7 @@ const CourseSession = async ({ params, searchParams }: CourseSessionPageProps) =
   // Independent lookups run in parallel instead of one after another
   // Teachers and admins try the lesson in preview: nothing is recorded (lib/views.ts)
   const [preview, admin] = await Promise.all([isTeacher(), isAdmin()]);
-  const [locale, t, tSubjects, course, user, assignment, classes, moderation] = await Promise.all([
+  const [locale, t, tSubjects, course, user, assignment, classes, moderation, allowance] = await Promise.all([
     getLocale(),
     getTranslations("CourseSession"),
     getTranslations("Subjects"),
@@ -58,6 +59,8 @@ const CourseSession = async ({ params, searchParams }: CourseSessionPageProps) =
     preview && !admin ? getTeacherClasses().catch(() => []) : [],
     // Admins: where the course stands, with their decisions
     admin ? getCourseModeration(id).catch(() => null) : null,
+    // Today's lesson minutes (20261113_lesson_minutes.sql)
+    getLessonAllowance().catch(() => null),
   ]);
 
   // Locale-aware redirect keeps the user on /hu/... when they were browsing in Hungarian
@@ -123,6 +126,7 @@ const CourseSession = async ({ params, searchParams }: CourseSessionPageProps) =
         courseId={id}
         assignment={assignment}
         preview={preview}
+        allowance={allowance}
         userName={user.firstName!}
         userImage={user.imageUrl!}
       />

@@ -69,6 +69,9 @@ export const TOUR_STEPS: Record<TourId, readonly TourStep[]> = {
     { key: "tutor", target: "lesson-tutor" },
     { key: "status", target: "lesson-status" },
     { key: "timer", target: "lesson-timer" },
+    // Only when today's lesson minutes run short or are used up
+    { key: "shorter", target: "lesson-shorter" },
+    { key: "limit", target: "lesson-limit" },
     { key: "start", target: "lesson-start", side: "top" },
     { key: "mute", target: "lesson-mute", side: "top" },
     { key: "stuck", target: "lesson-stuck" },
@@ -79,6 +82,8 @@ export const TOUR_STEPS: Record<TourId, readonly TourStep[]> = {
   ],
   profile: [
     { key: "intro" },
+    // Class accounts only: what to do with a forgotten password
+    { key: "classAccount", target: "profile-class-account" },
     { key: "stats", target: "profile-stats" },
     { key: "comfort", target: "profile-comfort" },
     { key: "size", target: "comfort-size" },
@@ -111,6 +116,7 @@ export const TOUR_STEPS: Record<TourId, readonly TourStep[]> = {
     { key: "renew", target: "class-code-renew", align: "end" },
     { key: "status", target: "class-status", side: "top" },
     { key: "support", target: "class-support", align: "end" },
+    { key: "accounts", target: "class-accounts-create", align: "end" },
   ],
   assign: [{ key: "preview", target: "assign-preview" }],
   join: [
@@ -144,6 +150,7 @@ export const TOUR_STEPS: Record<TourId, readonly TourStep[]> = {
   adminHome: [
     { key: "attention", target: "admin-attention" },
     { key: "numbers", target: "admin-numbers" },
+    { key: "minutes", target: "admin-minutes" },
     { key: "menu", target: "nav-menu", side: "bottom" },
     { key: "menuMobile", target: "nav-tabbar", side: "top" },
     { key: "help", target: "nav-help", side: "bottom", align: "end" },

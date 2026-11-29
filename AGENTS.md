@@ -83,6 +83,42 @@ drift, violation and help.
 - The tutor ending the call reaches the browser as an "ejection" error; that
   is a normal end (`isNormalCallEnd` in `lib/vapi.sdk.ts`).
 
+### Class accounts
+
+Students without an e-mail address get an account from their teacher
+(`20261112_class_accounts.sql`, `lib/actions/class-accounts.actions.ts`):
+a Clerk user with a username and an easy password, and a printed login card
+with a QR code (`/sign-in/card`, `/api/card-sign-in`).
+
+- Clerk is the source of truth: `publicMetadata.classAccount = { classId, by }`,
+  written only by our server. Every teacher action on an account checks it
+  (`by` must be the teacher) and the `class_accounts` row.
+- The card key's hash lives in the user's Clerk `privateMetadata`, never in
+  our database. A new card changes the password and the key and signs the
+  student out everywhere.
+- The student joins the class on their own first sign-in
+  (`claimClassAccount` on the home page). Only accounts that really signed
+  in (`joined_at`) have their data deleted with `delete_class_account`.
+- Deleting a class deletes its class accounts first.
+
+### Lesson minutes
+
+Voice lessons cost money per minute (`20261113_lesson_minutes.sql`,
+`lib/actions/minutes.actions.ts`, `docs/vapi-lesson-safety.md` section 7).
+
+- Students have a daily limit (`platform_settings.daily_minutes`, 30 by
+  default, Budapest days). Teachers and admins are not limited, but counted.
+- A call counts with `planned_seconds` (set by a trigger when it is
+  registered) until Vapi's end-of-call report gives its real `seconds` and
+  `cost_usd`. A student with no minutes left cannot register a call, so the
+  app stops it.
+- The lesson page shortens a lesson to the minutes left, or shows "Mára
+  ennyi volt". An assigned lesson stopped by the limit ends with
+  `daily_limit`: the teacher sees "Holnap folytatja", never "stuck".
+- Admins see daily totals and the cost, never per student, and change the
+  limit with `set_daily_minutes` (written to `admin_audit_log`).
+- Store only numbers from the end-of-call report, never its transcript.
+
 ## 2. Tips and read-aloud on every page
 
 Tips live in `lib/onboarding/tours.ts`, their texts under `Tour.<page>` in
@@ -132,7 +168,31 @@ colours and big targets. Never rely on colour alone. Every page must work
 with the "Így kényelmes nekem" settings (larger text, easy-reading text,
 less motion), from a 320 px phone up to a desktop screen.
 
-## 6. Commits
+## 6. Checks, tests and databases
+
+Every push runs `.github/workflows/ci.yml` on GitHub: lint (ESLint, both
+languages, read-aloud), types, unit tests and the build (job **App**), and a
+throwaway local Supabase built from `supabase/migrations` with the
+permission tests in `supabase/tests` (job **Database**). `main` only accepts
+green pull requests. Locally: `npm run lint`, `npm run typecheck`,
+`npm test`, and with Docker running `npx supabase@3.4.0 db start` then
+`npm run test:db`.
+
+- `supabase/migrations` starts from one baseline of the live schema
+  (`20261001000000_baseline.sql`). The older files are kept in
+  `supabase/archive` for reference; never run them again.
+- A new table, policy or function gets a pgTAP test in `supabase/tests`:
+  at least that the right role can use it and the wrong ones cannot.
+  Tests act as a user by setting `request.jwt.claims` (`sub`, `app_role`)
+  and `role = authenticated`, like the Clerk token does.
+- Pure logic (statuses, validation, card keys) gets a Vitest test in
+  `tests/unit`.
+- Two Supabase projects (`docs/environments.md`): **envolve-dev** for
+  localhost and every Vercel preview, **envolve** (live) for production. A
+  new migration runs on envolve-dev first, and on the live project only after
+  its branch is merged.
+
+## 7. Commits
 
 Plain one-line commit messages, for example
 `feat: teacher library with assign and preview`.

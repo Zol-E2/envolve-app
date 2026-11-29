@@ -121,3 +121,36 @@ four assistants under Advanced → Recording & Artifacts: **Audio Recording**,
 **Logging**, **Transcript** (Video Recording is off by default). The live
 captions in the lesson keep working; the Vapi call log then keeps only the
 system prompt, with no transcript, recording or user messages.
+
+## 7. Lesson minutes: the end-of-call report
+
+The daily limit and the admin minute counter (`20261113_lesson_minutes.sql`)
+need the real length and cost of each call. Vapi sends them in its
+end-of-call report to the same webhook as the safety tool. Only the numbers
+are stored (length, cost, why the call ended); the transcript and summary in
+the report are ignored.
+
+On **all four assistants** (Tanár HU, Tutor EN, Bemutató HU, Demo EN), under
+Advanced → Server / Messaging:
+
+1. **Server URL**: `https://<your domain>/api/vapi/lesson-event` (the same
+   address as the tools).
+2. **Credential**: the same Bearer Token credential the `jelentes` tool uses
+   (`VAPI_TOOL_SECRET`).
+3. **Server Messages**: turn on **end-of-call-report**. Nothing else is needed;
+   leave the others off.
+
+Publish each assistant (All traffic).
+
+Without this, the limit still works: a call counts with its planned length
+(the lesson's length, at most what was left that day), and the admin counter
+shows planned minutes and no cost.
+
+Also at the Vapi organisation level:
+
+- **Monthly spending limit** (Billing): the last brake if something goes wrong.
+- **Public key restricted to your domain** (API Keys → the public key →
+  Allowed Origins): only eNvolve can start calls with it. Calls that are still
+  started elsewhere show up on the admin home page as calls not started by
+  eNvolve lessons.
+
