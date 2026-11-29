@@ -24,7 +24,7 @@ const CardSignIn = () => {
   const router = useRouter();
   const { isLoaded, signIn, setActive } = useSignIn();
   const { isSignedIn } = useAuth();
-  const { signOut } = useClerk();
+  const clerk = useClerk();
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -54,9 +54,10 @@ const CardSignIn = () => {
           busyRef.current = false;
           return;
         }
-        // A shared tablet: the previous student is signed out first
-        if (isSignedIn) await signOut();
-        const attempt = await signIn.create({ strategy: "ticket", ticket: result.ticket });
+        // A shared tablet: the previous student is signed out first, and the
+        // sign-in starts on the fresh client Clerk makes after signing out
+        if (isSignedIn) await clerk.signOut();
+        const attempt = await (clerk.client?.signIn ?? signIn).create({ strategy: "ticket", ticket: result.ticket });
         if (attempt.status !== "complete" || !attempt.createdSessionId) throw new Error("Not complete");
         await setActive({ session: attempt.createdSessionId });
         setPhase("done");
@@ -66,7 +67,7 @@ const CardSignIn = () => {
         busyRef.current = false;
       }
     },
-    [isLoaded, signIn, setActive, isSignedIn, signOut, router]
+    [isLoaded, signIn, setActive, isSignedIn, clerk, router]
   );
 
   // A card opened with the tablet's own camera app: the key is in the address

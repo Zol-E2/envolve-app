@@ -63,11 +63,15 @@ const issueSecrets = async (
 ) => {
   const password = newPassword(locale);
   const secret = newCardSecret();
-  // Signs the student out everywhere: a lost card stops working at once
   await client.users.updateUser(user.id, { password, skipPasswordChecks: true, signOutOfOtherSessions: true });
   await client.users.updateUserMetadata(user.id, {
     privateMetadata: { cardKeyHash: hashCardSecret(secret), cardIssuedAt: new Date().toISOString() },
   });
+  // A lost card stops working at once: every session of the student ends too
+  // (signOutOfOtherSessions keeps "the current one", and this request is the
+  // teacher's, so it is not enough on its own)
+  const { data: sessions } = await client.sessions.getSessionList({ userId: user.id, status: "active" });
+  await Promise.all(sessions.map((session) => client.sessions.revokeSession(session.id).catch(() => undefined)));
   return { password, cardKey: `${user.id}.${secret}` };
 };
 
