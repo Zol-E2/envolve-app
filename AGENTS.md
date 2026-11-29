@@ -168,7 +168,31 @@ colours and big targets. Never rely on colour alone. Every page must work
 with the "Így kényelmes nekem" settings (larger text, easy-reading text,
 less motion), from a 320 px phone up to a desktop screen.
 
-## 6. Commits
+## 6. Checks, tests and databases
+
+Every push runs `.github/workflows/ci.yml` on GitHub: lint (ESLint, both
+languages, read-aloud), types, unit tests and the build (job **App**), and a
+throwaway local Supabase built from `supabase/migrations` with the
+permission tests in `supabase/tests` (job **Database**). `main` only accepts
+green pull requests. Locally: `npm run lint`, `npm run typecheck`,
+`npm test`, and with Docker running `npx supabase@3.4.0 db start` then
+`npm run test:db`.
+
+- `supabase/migrations` starts from one baseline of the live schema
+  (`20261001000000_baseline.sql`). The older files are kept in
+  `supabase/archive` for reference; never run them again.
+- A new table, policy or function gets a pgTAP test in `supabase/tests`:
+  at least that the right role can use it and the wrong ones cannot.
+  Tests act as a user by setting `request.jwt.claims` (`sub`, `app_role`)
+  and `role = authenticated`, like the Clerk token does.
+- Pure logic (statuses, validation, card keys) gets a Vitest test in
+  `tests/unit`.
+- Two Supabase projects (`docs/environments.md`): **envolve-dev** for
+  localhost and every Vercel preview, **envolve** (live) for production. A
+  new migration runs on envolve-dev first, and on the live project only after
+  its branch is merged.
+
+## 7. Commits
 
 Plain one-line commit messages, for example
 `feat: teacher library with assign and preview`.
